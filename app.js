@@ -149,6 +149,9 @@ const T = {
     leftVs: "you {a} · them {b} left",
     photo: "Profile photo", changePhoto: "Change photo", removePhoto: "Remove",
     photoNote: "Only you and your friends can see it.", photoSaved: "Photo saved ✓", photoFailed: "Couldn't use that photo",
+    ruleTitle: "Skip limit rule", ruleCal: "School calendar", ruleCredit: "Credit hours",
+    ruleHint: "School calendar = 20% of the classes that really happen this term (holidays and exams removed) — stricter and safer. Credit hours = 20% of the official hours (0.5 credit = 20 periods).",
+    otherCredit: "Credit-hour rule: {n} skips", otherCal: "Calendar rule: {n} skips",
     days: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
     daysShort: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
     months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
@@ -239,6 +242,9 @@ const T = {
     leftVs: "คุณเหลือ {a} · เพื่อนเหลือ {b}",
     photo: "รูปโปรไฟล์", changePhoto: "เปลี่ยนรูป", removePhoto: "ลบรูป",
     photoNote: "เห็นได้เฉพาะคุณและเพื่อนของคุณ", photoSaved: "บันทึกรูปแล้ว ✓", photoFailed: "ใช้รูปนี้ไม่ได้",
+    ruleTitle: "วิธีคิดโควตาการขาด", ruleCal: "ตามปฏิทินโรงเรียน", ruleCredit: "ตามหน่วยกิต",
+    ruleHint: "ตามปฏิทิน = 20% ของคาบที่เรียนจริงในเทอมนี้ (ตัดวันหยุดและวันสอบออก) — เข้มกว่าและปลอดภัยกว่า  ตามหน่วยกิต = 20% ของชั่วโมงตามหลักสูตร (0.5 หน่วยกิต = 20 คาบ)",
+    otherCredit: "ถ้าคิดตามหน่วยกิต: ขาดได้ {n}", otherCal: "ถ้าคิดตามปฏิทิน: ขาดได้ {n}",
     days: ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],
     daysShort: ["อา","จ","อ","พ","พฤ","ศ","ส"],
     months: ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],
@@ -300,9 +306,44 @@ function dayInfo(date) {
   if (off) return { open: false, reason: "holiday", label: off[LANG] || off.en };
   return { open: true };
 }
-function catSubject(s) {
-  const subs = (CAT && CAT.sections[SECTION] && CAT.sections[SECTION].subjects) || [];
+function catSubject(s, section = SECTION) {
+  const subs = (CAT && CAT.sections[section] && CAT.sections[section].subjects) || [];
   return subs.find((c) => (s.code && c.code === s.code) || c.name === s.name);
+}
+
+// ---------- skip-limit rule: "calendar" (default) or "credit" ----------
+// DB rows keep the credit-hour numbers (db_total/db_budget). The calendar numbers = 20% of the periods that
+// really happen between term start and the last class (holidays/exams removed). A subject the student edited
+// by hand ("custom") keeps their own numbers under both rules.
+const RULE = () => (localStorage.getItem("atd_rule") === "credit" ? "credit" : "calendar");
+function realTotal(cs) {
+  if (!cs || !CAT || !CAT.calendar) return null;
+  const end = new Date(CAT.calendar.lastClass + "T00:00:00");
+  let n = 0;
+  for (let d = new Date(CAT.calendar.start + "T00:00:00"); d <= end; d = addDays(d, 1)) n += periodsOn(cs, d);
+  return n;
+}
+function applyRule(list, section) {
+  const cal = RULE() === "calendar";
+  (list || []).forEach((s) => {
+    if (s.db_budget === undefined) { s.db_budget = s.budget; s.db_total = s.sem_total; }
+    const cs = catSubject(s, section);
+    s.custom = !cs || s.db_budget !== cs.budget || s.db_total !== cs.semTotal;
+    const rt = s.custom ? null : realTotal(cs);
+    s.cal_total = rt == null ? s.db_total : rt;
+    s.cal_budget = rt == null ? s.db_budget : Math.floor(rt * ABSENT_LIMIT);
+    s.budget = cal ? s.cal_budget : s.db_budget;
+    s.sem_total = cal ? s.cal_total : s.db_total;
+  });
+}
+// "Credit-hour rule: 8 skips" — the limit under the rule that is NOT selected (null if same/custom)
+function otherRuleLine(s) {
+  if (s.custom || s.cal_budget === s.db_budget) return null;
+  return RULE() === "calendar" ? t("otherCredit", { n: s.db_budget }) : t("otherCal", { n: s.cal_budget });
+}
+function setRule(r) {
+  localStorage.setItem("atd_rule", r);
+  renderAll(); toast(t("saved"));
 }
 // periods this subject meets on a given date (0 if no school or not timetabled)
 function periodsOn(cs, date) {
@@ -437,6 +478,7 @@ async function loadAll() {
   SUBJECTS = subs || [];
   const ids = new Set(SUBJECTS.map((s) => s.id));
   ABSENCES = (abs || []).filter((a) => ids.has(a.subject_id));
+  applyRule(SUBJECTS, SECTION);
 }
 
 // ---------- profile + friends ----------
@@ -471,6 +513,7 @@ async function loadBuddies() {
   BUDDIES = (profs || []).map((p) => {
     const subjects = (subs || []).filter((s) => s.user_id === p.user_id && s.section === p.section);
     const sids = new Set(subjects.map((s) => s.id));
+    applyRule(subjects, p.section);
     return { profile: p, subjects, absences: (abs || []).filter((a) => sids.has(a.subject_id)) };
   });
 }
@@ -596,6 +639,8 @@ function bestDays(limit = 8) {
 //  RENDER
 // ============================================================
 function renderAll() {
+  applyRule(SUBJECTS, SECTION);
+  BUDDIES.forEach((b) => applyRule(b.subjects, b.profile.section));
   const info = weekInfoFor(today());
   const wtxt = `${info.letter} · ${t("weekOf", { n: info.number, t: (CAT ? CAT.weeks : 20) })}`;
   ["weekBadge", "weekBadge2", "weekBadge3"].forEach((id) => { if ($(id)) $(id).textContent = wtxt; });
@@ -690,6 +735,7 @@ function renderOverview() {
         <div class="meter-row">${meterHtml(s, used, planned)}<span class="pct">${t("attendPct", { p: fmtPct(attendPct(s)) })}</span></div>
         <div class="sub">${budgetLine(s, used, planned)}</div>
         ${rem != null ? `<div class="sub">${t("classesLeft", { n: rem })}</div>` : ""}
+        ${otherRuleLine(s) ? `<div class="sub other-rule">${otherRuleLine(s)}</div>` : ""}
       </div>
       <div class="left"><b>${left < 0 ? "+" + (-left) : left}</b><small>${left < 0 ? t("overShort") : t("left")}</small></div>`;
     card.onclick = () => openSubjectDetail(s);
@@ -857,6 +903,7 @@ function renderSettingsInfo() {
   $("semInfo").textContent = CAT ? `${CAT.semester} · ${CAT.weeks} ${LANG === "th" ? "สัปดาห์" : "weeks"}` : "—";
   const cur = weekInfoFor(today()).letter;
   document.querySelectorAll("#thisWeekToggle button").forEach((b) => b.classList.toggle("active", b.dataset.week === cur));
+  document.querySelectorAll("#ruleToggle button").forEach((b) => b.classList.toggle("active", b.dataset.rule === RULE()));
 }
 
 // ============================================================
@@ -1099,7 +1146,8 @@ function openSubjectDetail(s) {
     <h2>${escapeHtml(s.name)}</h2>
     <div class="big-hero"><div class="n" style="color:${st.cls==="danger"?"var(--danger)":st.cls==="warn"?"var(--warn)":"var(--good)"}">${st.left < 0 ? 0 : st.left}</div>
       <div class="of">${t("left")} · ${budgetLine(s, used, planned)}</div>
-      <div class="of">${cs && cs.credits ? t("creditsN", { c: cs.credits }) + " · " : ""}${rem != null ? t("classesLeft", { n: rem }) : ""}</div></div>
+      <div class="of">${cs && cs.credits ? t("creditsN", { c: cs.credits }) + " · " : ""}${rem != null ? t("classesLeft", { n: rem }) : ""}</div>
+      ${otherRuleLine(s) ? `<div class="of other-rule">${otherRuleLine(s)}</div>` : ""}</div>
     ${st.left <= 0 ? `<p class="note" style="background:#fde8e8;color:var(--danger);text-align:center;">${t("overBudget")}</p>` : ""}
     <button class="btn primary" id="addAbsBtn" style="margin:8px 0 14px;">+ ${t("addAbsence")}</button>
     <div id="absList">${list}</div>
@@ -1240,13 +1288,16 @@ function openSubjectEdit(s) {
     const name = $("eName").value.trim(); if (!name) { toast(t("saveFailed")); return; }
     const sem_total = parseInt($("eTotal").value, 10) || 0;
     const budget = parseInt($("eBudget").value, 10) || 0;
+    // Untouched numbers keep the saved (credit-hour) values, so the rule switch keeps working for this subject.
+    const numsChanged = isNew || sem_total !== s.sem_total || budget !== s.budget;
     if (isNew) {
       const sort = SUBJECTS.length;
       const { data, error } = await sb.from("subjects").insert({ user_id: UID, section: SECTION, semester: CAT.semester, code: null, name, sem_total, budget, color: chosen, sort }).select().single();
       if (error) { toast(t("saveFailed")); return; }
       SUBJECTS.push(data);
     } else {
-      const { data, error } = await sb.from("subjects").update({ name, sem_total, budget, color: chosen }).eq("id", s.id).select().single();
+      const patch = numsChanged ? { name, sem_total, budget, color: chosen } : { name, color: chosen };
+      const { data, error } = await sb.from("subjects").update(patch).eq("id", s.id).select().single();
       if (error) { toast(t("saveFailed")); return; }
       const i = SUBJECTS.findIndex((x) => x.id === s.id); if (i >= 0) SUBJECTS[i] = data;
     }
@@ -1286,7 +1337,7 @@ function exportBackup() {
   if (!SUBJECTS.length) { toast(t("noData")); return; }
   const payload = {
     section: SECTION,
-    subjects: SUBJECTS.map((s) => ({ id: s.id, code: s.code, name: s.name, sem_total: s.sem_total, budget: s.budget, color: s.color, sort: s.sort })),
+    subjects: SUBJECTS.map((s) => ({ id: s.id, code: s.code, name: s.name, sem_total: s.db_total ?? s.sem_total, budget: s.db_budget ?? s.budget, color: s.color, sort: s.sort })),
     absences: ABSENCES.map((a) => ({ subject_id: a.subject_id, the_date: a.the_date, periods: a.periods, note: a.note })),
   };
   const code = "AB1:" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
@@ -1350,6 +1401,7 @@ function wireSettings() {
   $("importBtn").onclick = importBackup;
   document.querySelectorAll("#thisWeekToggle button").forEach((b) => b.onclick = () => setThisWeek(b.dataset.week));
   document.querySelectorAll("#calViewToggle button").forEach((b) => b.onclick = () => { CAL_VIEW = b.dataset.view; renderCalendar(); });
+  document.querySelectorAll("#ruleToggle button").forEach((b) => b.onclick = () => setRule(b.dataset.rule));
   document.querySelectorAll("#langToggle button").forEach((b) => b.onclick = () => setLang(b.dataset.lang));
 }
 function applyStaticI18n() {

@@ -4,7 +4,8 @@ Usage:  py -I tools/build-catalog.py "<schedule.xlsx>" > catalog.json
 
 R1 has one row per weekly teaching slot (rows repeat per teacher):
   C=subject code  D=name  E=section (e.g. ม.6/2ย)  G=period ("4" or "1-2")  H=Thai day  I=week A/B
-Totals follow the credit rule: 0.5 credit = 1 period/week = 20 periods/term,
+Totals follow the credit rule: 0.5 credit = 1 period/week = 20 periods/term (the app can also derive
+a stricter "calendar" budget at runtime = 20% of real periods between start and lastClass),
 so semTotal = per2wk * 10 and budget = floor(semTotal * 20%).
 The academic-calendar facts below are typed in by hand from the school's PDF.
 """
@@ -26,6 +27,7 @@ CALENDAR = {
         {"date": "2026-12-23", "en": "Midterm exam", "th": "สอบกลางภาค"},
         {"date": "2026-12-24", "en": "Exam study day", "th": "หยุดอ่านหนังสือสอบ"},
         {"date": "2026-12-25", "en": "Midterm exam", "th": "สอบกลางภาค"},
+        {"date": "2026-12-31", "en": "New Year's Eve", "th": "วันสิ้นปีเก่า"},
         {"date": "2027-01-01", "en": "New Year's Day", "th": "วันขึ้นปีใหม่"},
     ],
 }

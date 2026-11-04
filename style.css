@@ -428,3 +428,6 @@ input[type=text], input[type=date], input[type=time], select {
 .tg-h b { font-family: var(--font-head); color: var(--brand); white-space: nowrap; }
 .date-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .date-chips span { font-size: 12px; background: var(--brand-soft); color: var(--ink); border-radius: 6px; padding: 2px 7px; }
+
+/* v7: the other rule's limit, shown small under each subject */
+.other-rule { font-style: italic; opacity: .85; }
