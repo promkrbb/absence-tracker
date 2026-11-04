@@ -1,5 +1,5 @@
 /* ============================================================
-   Absence Budget 🎓 — track the school's 20%-per-subject rule.
+   PromptLa 🎓 — track the school's 20%-per-subject rule.
    Backend: Supabase (schema: attendance). Auth: anonymous sign-in.
    Data: catalog.json (M.6 timetable extracted from the school xlsx).
    Bilingual: English / ไทย.
@@ -9,7 +9,41 @@ const SUPABASE_URL = "https://upbgsloshvzthfanmtws.supabase.co";
 const SUPABASE_KEY = "sb_publishable_NTuGVL4ve9JEn5opacSrfg_ZzsmkCu7";
 const ABSENT_LIMIT = 0.20; // 20% of total periods
 
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+// ---------- moved home: github.io → promptla.vercel.app ----------
+// Logins live in each website's own storage, so the old address hands the saved login over in the URL
+// fragment (never sent to any server). The old site never starts Supabase itself, so the handed-over
+// refresh token is only ever used by the new site (no token-reuse revocation).
+const NEW_HOME = "https://promptla.vercel.app/";
+const SB_STORE_KEY = "sb-upbgsloshvzthfanmtws-auth-token";
+const PREF_KEYS = ["atd_name", "atd_lang", "atd_section", "atd_week"];
+const MOVING = /\.github\.io$/.test(location.hostname);
+let HANDOFF = null;
+if (MOVING) {
+  const payload = {};
+  if (!localStorage.getItem("atd_moved")) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(SB_STORE_KEY) || "null");
+      if (raw && raw.refresh_token && raw.access_token) { payload.at = raw.access_token; payload.rt = raw.refresh_token; }
+    } catch {}
+    localStorage.setItem("atd_moved", "1");   // hand the login over only once
+    localStorage.removeItem(SB_STORE_KEY);    // and forget it here, so a stale cached copy of the old app can't reuse it
+  }
+  PREF_KEYS.forEach((k) => { const v = localStorage.getItem(k); if (v) payload[k] = v; });
+  const enc = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  location.replace(NEW_HOME + (Object.keys(payload).length ? "#handoff=" + enc : ""));
+} else {
+  const m = location.hash.match(/handoff=([A-Za-z0-9_-]+)/);
+  if (m) {
+    history.replaceState(null, "", location.pathname + location.search);
+    try {
+      let b = m[1].replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
+      HANDOFF = JSON.parse(decodeURIComponent(escape(atob(b))));
+      PREF_KEYS.forEach((k) => { if (typeof HANDOFF[k] === "string" && !localStorage.getItem(k)) localStorage.setItem(k, HANDOFF[k]); });
+    } catch { HANDOFF = null; }
+  }
+}
+
+const sb = MOVING ? null : window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
   db: { schema: "attendance" },
   auth: { persistSession: true, autoRefreshToken: true },
 });
@@ -30,7 +64,7 @@ let LANG = localStorage.getItem("atd_lang") ||
 // ============================================================
 const T = {
   en: {
-    appName: "Absence Budget",
+    appName: "PromptLa",
     tabToday: "Today", tabOverview: "Overview", tabSubjects: "Subjects", tabFriends: "Friends", tabSettings: "Settings",
     todaysClasses: "Today's classes",
     noClassReason: "No class today: {r}", termNotStarted: "The term hasn't started yet.",
@@ -66,7 +100,7 @@ const T = {
     installBody: "<strong>Android (Chrome):</strong> menu ⋮ → “Add to Home screen”.<br /><strong>iPhone (Safari):</strong> Share ⬆️ → “Add to Home Screen”.",
     backupTitle: "💾 Backup", backupDesc: "Save a code with all your data. Paste it back after a phone wipe or on another device.",
     exportBackup: "Copy my backup code", importBackup: "Paste a code to restore",
-    footer: "Absence Budget • data synced via Supabase",
+    footer: "PromptLa • data synced via Supabase",
     weekOf: "Week {n} / {t}", left: "left", used: "used", periods: "periods",
     ofBudget: "{used} of {budget} used · {total} periods total",
     absent: "Absent", undo: "Undo ↩︎", markedToday: "Marked absent today ✓",
@@ -120,7 +154,7 @@ const T = {
     months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
   },
   th: {
-    appName: "โควตาการขาด",
+    appName: "PromptLa",
     tabToday: "วันนี้", tabOverview: "ภาพรวม", tabSubjects: "รายวิชา", tabFriends: "เพื่อน", tabSettings: "ตั้งค่า",
     todaysClasses: "คาบเรียนวันนี้",
     noClassReason: "วันนี้ไม่มีเรียน: {r}", termNotStarted: "ยังไม่เปิดภาคเรียน",
@@ -156,7 +190,7 @@ const T = {
     installBody: "<strong>Android (Chrome):</strong> เมนู ⋮ → “เพิ่มไปที่หน้าจอหลัก”<br /><strong>iPhone (Safari):</strong> แชร์ ⬆️ → “เพิ่มลงในหน้าจอโฮม”",
     backupTitle: "💾 สำรองข้อมูล", backupDesc: "บันทึกโค้ดที่มีข้อมูลทั้งหมด วางกลับหลังล้างเครื่องหรือบนอุปกรณ์อื่น",
     exportBackup: "คัดลอกโค้ดสำรอง", importBackup: "วางโค้ดเพื่อกู้คืน",
-    footer: "โควตาการขาด • ซิงค์ผ่าน Supabase",
+    footer: "PromptLa • ซิงค์ผ่าน Supabase",
     weekOf: "สัปดาห์ที่ {n} / {t}", left: "เหลือ", used: "ใช้ไป", periods: "คาบ",
     ofBudget: "ขาดไป {used} จาก {budget} คาบ · ทั้งหมด {total} คาบ",
     absent: "ขาด", undo: "เลิกทำ ↩︎", markedToday: "บันทึกการขาดวันนี้แล้ว ✓",
@@ -294,7 +328,24 @@ function setThisWeek(letter) {
 // ============================================================
 //  STARTUP
 // ============================================================
-init();
+if (!MOVING) init();
+
+// Adopt the login handed over from the old github.io address (see top of file).
+async function acceptHandoff() {
+  if (!HANDOFF || !HANDOFF.rt || !HANDOFF.at) return;
+  let hid = null;
+  try { hid = JSON.parse(atob(HANDOFF.at.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub; } catch {}
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) {
+    if (session.user.id === hid) return;
+    // this device already uses a real account on the new address → keep it
+    const { count } = await sb.from("absences").select("id", { count: "exact", head: true }).eq("user_id", session.user.id);
+    if (count) return;
+  }
+  const { error } = await sb.auth.setSession({ access_token: HANDOFF.at, refresh_token: HANDOFF.rt });
+  if (error) console.warn("Login handoff failed:", error.message);
+}
+
 async function init() {
   document.documentElement.lang = LANG;
   wireTabs(); wireSettings();
@@ -304,6 +355,7 @@ async function init() {
 
   try { CAT = await (await fetch("catalog.json")).json(); } catch { CAT = null; }
 
+  await acceptHandoff();
   const authOk = await ensureAuth();
   if (!authOk) { $("whoami").textContent = "⚠️"; showAuthBanner(); }
   else {

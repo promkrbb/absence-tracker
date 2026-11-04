@@ -1,5 +1,5 @@
-/* Absence Budget service worker — offline app shell */
-const CACHE = "attendance-v5";
+/* PromptLa service worker — offline app shell */
+const CACHE = "attendance-v6";
 const SHELL = [
   "./",
   "./index.html",

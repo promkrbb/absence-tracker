@@ -1,6 +1,6 @@
 {
-  "name": "Absence Budget — 20% tracker",
-  "short_name": "Absence",
+  "name": "PromptLa — absence tracker",
+  "short_name": "PromptLa",
   "description": "Track how many periods you can still miss in each subject before the 20% limit.",
   "start_url": "./index.html",
   "scope": "./",
