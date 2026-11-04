@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PromptLa · Teacher</title>
+  <meta name="theme-color" content="#003A87" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #F5F5F5; --card: #fff; --ink: #0f1e3a; --muted: #67768e; --line: #e3e7ee;
+      --brand: #003A87; --brand-2: #165EBE; --brand-soft: #e8eef8; --accent: #FFD24F; --accent-ink: #002352;
+      --good: #16a34a; --good-soft: #e7f6ec; --warn: #b45309; --warn-soft: #fff3df; --danger: #dc2626; --danger-soft: #fde8e8;
+      --bar: #165EBE; --track: #e8edf5; --radius: 10px;
+      --shadow: 0 1px 3px rgba(0,35,82,.08), 0 4px 14px rgba(0,35,82,.05);
+      --font-head: "Kanit", "Sarabun", sans-serif; --font-body: "Sarabun", -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1424; --card: #12203a; --ink: #eef2f9; --muted: #9aa8bf; --line: #22324f;
+        --brand: #8db8ff; --brand-2: #6ea4ff; --brand-soft: #172b4d; --bar: #6ea4ff; --track: #1b2b47;
+        --good: #4ade80; --good-soft: #16351f; --warn: #fbbf24; --warn-soft: #3a2a0f; --danger: #f87171; --danger-soft: #3a1618;
+        --shadow: 0 2px 10px rgba(0,0,0,.4);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+    h1, h2, h3, .num, .btn { font-family: var(--font-head); font-weight: 500; }
+    header { background: #003A87; color: #fff; border-bottom: 4px solid var(--accent); padding: 14px 16px; }
+    header .in { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 20px; }
+    header .tag { font-size: 12px; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+    main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px; min-width: 0; }
+    .card h2 { margin: 0 0 4px; font-size: 17px; color: var(--brand); }
+    .lead { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
+    .btn { border: 0; border-radius: 9px; padding: 10px 16px; font-size: 15px; cursor: pointer; background: var(--brand); color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn { color: #0b1424; } }
+    .btn.ghost { background: transparent; color: var(--brand); border: 1.5px solid var(--line); }
+    .btn.small { padding: 6px 12px; font-size: 13px; }
+    input, select { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 9px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
+    .login { max-width: 420px; margin: 40px auto; }
+    .login input { width: 100%; letter-spacing: 2px; text-transform: uppercase; margin: 6px 0 12px; }
+    .err { color: var(--danger); font-size: 14px; min-height: 20px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .seg { display: inline-flex; background: var(--brand-soft); border-radius: 9px; padding: 3px; }
+    .seg button { border: 0; background: transparent; color: var(--brand); padding: 7px 12px; border-radius: 7px; font: 500 14px var(--font-head); cursor: pointer; }
+    .seg button.on { background: var(--brand); color: var(--card); }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; min-width: 0; }
+    .stat .cap { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .stat .num { font-size: 30px; line-height: 1.15; margin: 4px 0 2px; color: var(--ink); }
+    .stat .hint { font-size: 12px; color: var(--muted); }
+    .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid2 { grid-template-columns: minmax(0, 1fr); } }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 9px 6px; border-bottom: 1px solid var(--line); }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    .tablewrap { overflow-x: auto; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+    .pill.ok { background: var(--good-soft); color: var(--good); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.over { background: var(--danger-soft); color: var(--danger); }
+    /* horizontal bars: label | track | value (single series → one hue, values as text) */
+    .hbar { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 5px 0; font-size: 13px; }
+    .hbar .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hbar .trk { height: 12px; background: var(--track); border-radius: 0 4px 4px 0; }
+    .hbar .trk i { display: block; height: 100%; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
+    .hbar .val { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+    .hbar .val b { color: var(--ink); }
+    /* column chart */
+    .cols { display: flex; align-items: flex-end; gap: 4px; height: 140px; border-bottom: 1px solid var(--line); }
+    .cols .c { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+    .cols .c i { display: block; width: 100%; max-width: 34px; background: var(--bar); border-radius: 4px 4px 0 0; min-height: 2px; }
+    .cols .c span { font-size: 11px; line-height: 14px; height: 14px; margin-bottom: 2px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .cols .c:hover i, .hbar:hover .trk i { filter: brightness(1.15); }
+    .xlab { display: flex; gap: 4px; margin-top: 4px; }
+    .xlab span { flex: 1 1 0; min-width: 0; text-align: center; font-size: 11px; color: var(--muted); overflow: hidden; white-space: nowrap; }
+    .students { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .stu { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; min-width: 0; }
+    .stu-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; display: grid; place-items: center; color: #fff; font: 600 17px var(--font-head); background: var(--brand-2); }
+    .stu-h .who { flex: 1; min-width: 0; }
+    .stu-h b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .stu-h small { color: var(--muted); font-size: 12px; }
+    .srow { display: grid; grid-template-columns: minmax(0, 1fr) 70px 46px; gap: 8px; align-items: center; font-size: 12px; padding: 3px 0; }
+    .srow .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .srow .trk { height: 7px; background: var(--track); border-radius: 4px; overflow: hidden; }
+    .srow .trk i { display: block; height: 100%; background: var(--good); }
+    .srow.warn .trk i { background: var(--warn); } .srow.over .trk i { background: var(--danger); }
+    .srow .v { text-align: right; font-variant-numeric: tabular-nums; }
+    .dates { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    .dates span { font-size: 11px; background: var(--brand-soft); border-radius: 5px; padding: 1px 6px; }
+    .note { font-size: 12px; color: var(--muted); line-height: 1.5; background: var(--brand-soft); border-radius: 8px; padding: 10px 12px; }
+    .empty { color: var(--muted); text-align: center; padding: 18px; font-size: 14px; }
+    .hidden { display: none !important; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 16px 30px; }
+  </style>
+</head>
+<body>
+  <header><div class="in">
+    <h1>🎓 PromptLa <span class="tag" data-t="teacherView">มุมมองครู</span></h1>
+    <div class="seg" id="langSeg"><button data-l="th">ไทย</button><button data-l="en">EN</button></div>
+  </div></header>
+
+  <main>
+    <section id="login" class="card login">
+      <h2 data-t="enterCode">ใส่รหัสครู</h2>
+      <p class="lead" data-t="codeHelp"></p>
+      <input id="code" autocomplete="off" maxlength="20" placeholder="XXXXXXXXXXXX" />
+      <div class="err" id="err"></div>
+      <button class="btn" id="go" data-t="open">เปิดแดชบอร์ด</button>
+    </section>
+
+    <section id="dash" class="hidden">
+      <div class="filters">
+        <select id="secSel" aria-label="section"></select>
+        <div class="seg" id="ruleSeg"><button data-r="calendar" data-t="ruleCal"></button><button data-r="credit" data-t="ruleCredit"></button></div>
+        <span style="flex:1"></span>
+        <button class="btn ghost small" id="refresh" data-t="refresh"></button>
+        <button class="btn ghost small" id="logout" data-t="logout"></button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="grid2">
+        <div class="card"><h2 data-t="bySection"></h2><p class="lead" data-t="bySectionNote"></p><div class="tablewrap" id="secTable"></div></div>
+        <div class="card"><h2 data-t="bySubject"></h2><p class="lead" data-t="bySubjectNote"></p><div id="subjBars"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2 data-t="byWeekday"></h2><p class="lead" data-t="byWeekdayNote"></p><div id="wdChart"></div></div>
+        <div class="card"><h2 data-t="byDay"></h2><p class="lead" data-t="byDayNote"></p><div id="dayChart"></div></div>
+      </div>
+      <div class="card">
+        <h2 data-t="sharedTitle"></h2>
+        <p class="lead" data-t="sharedNote"></p>
+        <div class="students" id="sharedList"></div>
+      </div>
+      <p class="note" data-t="privacy"></p>
+    </section>
+  </main>
+  <footer>PromptLa · <span data-t="footer"></span></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  "use strict";
+  const sb = window.supabase.createClient("https://upbgsloshvzthfanmtws.supabase.co", "sb_publishable_NTuGVL4ve9JEn5opacSrfg_ZzsmkCu7",
+    { db: { schema: "attendance" }, auth: { persistSession: false, autoRefreshToken: false } });
+  const T = {
+    th: {
+      teacherView: "มุมมองครู", enterCode: "ใส่รหัสครู", open: "เปิดแดชบอร์ด",
+      codeHelp: "รหัสนี้ได้รับจากผู้ดูแลแอป ข้อมูลนักเรียนแสดงแบบไม่ระบุชื่อ ยกเว้นคนที่เลือก “แชร์ให้ครูดู” เอง",
+      badCode: "รหัสไม่ถูกต้อง", netErr: "เชื่อมต่อไม่ได้ ลองอีกครั้ง",
+      allSections: "ทุกห้อง", ruleCal: "ตามปฏิทิน", ruleCredit: "ตามหน่วยกิต", refresh: "รีเฟรช", logout: "ออก",
+      sUsers: "นักเรียนที่ใช้แอป", sUsersHint: "{n} คนบันทึกการขาดแล้ว", sMissed: "คาบที่ขาดรวม", sMissedHint: "เฉลี่ย {n} คาบ/คน",
+      sNear: "ใกล้เกินโควตา", sNearHint: "เหลือขาดได้ ≤ 1 คาบในบางวิชา", sOver: "เกินโควตาแล้ว", sOverHint: "อย่างน้อย 1 วิชา",
+      bySection: "แยกตามห้อง", bySectionNote: "นับเฉพาะการขาดที่เกิดขึ้นแล้ว (ไม่รวมแผนการลา)",
+      thSec: "ห้อง", thStu: "นักเรียน", thMissed: "คาบที่ขาด", thAvg: "เฉลี่ย/คน", thNear: "ใกล้เกิน", thOver: "เกิน",
+      bySubject: "วิชาที่ขาดมากที่สุด", bySubjectNote: "คาบที่ขาดรวม · จำนวนนักเรียนที่เคยขาด",
+      byWeekday: "ขาดวันไหนมากที่สุด", byWeekdayNote: "คาบที่ขาดรวมแยกตามวันในสัปดาห์",
+      byDay: "การขาดรายวัน", byDayNote: "คาบที่ขาดรวมในแต่ละวันเรียนที่ผ่านมา",
+      sharedTitle: "นักเรียนที่แชร์ข้อมูลให้ครู", sharedNote: "เฉพาะนักเรียนที่เปิด “แชร์ให้ครูดู” ในแอปเอง เรียงจากวิชาที่ใกล้เกินโควตามากที่สุด",
+      noShared: "ยังไม่มีนักเรียนแชร์ข้อมูล", noData: "ยังไม่มีข้อมูลการขาด",
+      studentsN: "{n} คน", periodsN: "{n} คาบ", left: "เหลือ {n}", over: "เกิน {n}", ok: "ปกติ", missedTotal: "ขาดรวม {n} คาบ",
+      wd: ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"], months: ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],
+      privacy: "ความเป็นส่วนตัว: นักเรียนที่ไม่ได้เลือกแชร์จะถูกนับรวมในตัวเลขของห้องเท่านั้น ไม่มีชื่อ วันที่ หรือหมายเหตุ แผนการลาในอนาคตไม่ถูกแสดงเลย ข้อมูลเป็นสิ่งที่นักเรียนบันทึกเอง จึงอาจไม่ตรงกับการเช็กชื่อของโรงเรียน ห้องที่มีนักเรียนน้อยกว่า 3 คนจะไม่แสดงจำนวนใกล้เกิน/เกิน",
+      footer: "ตัวเลขจากการบันทึกของนักเรียนเอง ไม่ใช่ข้อมูลทางการของโรงเรียน", small: "<3",
+    },
+    en: {
+      teacherView: "Teacher view", enterCode: "Enter teacher code", open: "Open dashboard",
+      codeHelp: "You get this code from the app's admin. Students are anonymous unless they chose “Share with teachers” themselves.",
+      badCode: "Wrong code", netErr: "Couldn't connect, try again",
+      allSections: "All sections", ruleCal: "Calendar rule", ruleCredit: "Credit-hour rule", refresh: "Refresh", logout: "Log out",
+      sUsers: "Students using the app", sUsersHint: "{n} have logged an absence", sMissed: "Periods missed", sMissedHint: "avg {n} per student",
+      sNear: "Close to the limit", sNearHint: "≤ 1 skip left in some subject", sOver: "Over the limit", sOverHint: "in at least 1 subject",
+      bySection: "By section", bySectionNote: "Only absences that already happened (planned skips excluded).",
+      thSec: "Section", thStu: "Students", thMissed: "Periods missed", thAvg: "Avg / student", thNear: "Near", thOver: "Over",
+      bySubject: "Most-missed subjects", bySubjectNote: "Total periods missed · students who missed at least once",
+      byWeekday: "Which weekday is skipped most", byWeekdayNote: "Total periods missed by day of the week",
+      byDay: "Absences per day", byDayNote: "Total periods missed on each past school day",
+      sharedTitle: "Students sharing with teachers", sharedNote: "Only students who turned on “Share with teachers” in the app, most at-risk first.",
+      noShared: "No students are sharing yet", noData: "No absences logged yet",
+      studentsN: "{n} students", periodsN: "{n} periods", left: "{n} left", over: "{n} over", ok: "OK", missedTotal: "{n} periods missed",
+      wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+      privacy: "Privacy: students who didn't opt in only count toward class totals — no names, dates or notes. Future planned skips are never shown. All numbers are self-reported by students, so they may not match the school's official register. Near/over counts are hidden for groups under 3 students.",
+      footer: "Self-reported by students, not the school's official register", small: "<3",
+    },
+  };
+  let LANG = localStorage.getItem("tch_lang") || "th";
+  let RULE = localStorage.getItem("tch_rule") || "calendar";
+  let SEC = "all", DATA = null, CAT = null;
+  const $ = (id) => document.getElementById(id);
+  const t = (k, v) => { let s = (T[LANG][k] ?? T.en[k] ?? k); if (v) for (const x in v) s = String(s).split("{" + x + "}").join(v[x]); return s; };
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const AVATAR_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+  const fmtD = (iso) => { const d = new Date(iso + "T00:00:00"); return `${d.getDate()} ${T[LANG].months[d.getMonth()]}`; };
+
+  // ---- calendar rule (same maths as the student app) ----
+  const pad = (n) => String(n).padStart(2, "0");
+  const isoOf = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const mondayOf = (d) => addDays(d, -((d.getDay() + 6) % 7));
+  function letterFor(d) {
+    const a = CAT.weekAnchor, diff = Math.round((mondayOf(d) - mondayOf(new Date(a.monday + "T00:00:00"))) / 604800000);
+    return ((diff % 2) + 2) % 2 === 0 ? a.letter : (a.letter === "A" ? "B" : "A");
+  }
+  function open(d) {
+    const wd = d.getDay(), c = CAT.calendar, s = isoOf(d);
+    return wd >= 1 && wd <= 5 && s >= c.start && s <= c.lastClass && !(c.noClass || []).some((x) => x.date === s);
+  }
+  const realCache = new Map();
+  function realTotal(cs) {
+    if (realCache.has(cs)) return realCache.get(cs);
+    let n = 0; const end = new Date(CAT.calendar.lastClass + "T00:00:00");
+    for (let d = new Date(CAT.calendar.start + "T00:00:00"); d <= end; d = addDays(d, 1)) {
+      if (!open(d)) continue; const L = letterFor(d), wd = d.getDay();
+      n += (cs.slots || []).filter((sl) => sl.week === L && sl.day === wd).length;
+    }
+    realCache.set(cs, n); return n;
+  }
+  function limitFor(sub, section) {
+    const subs = (CAT.sections[section] || {}).subjects || [];
+    const cs = subs.find((c) => (sub.code && c.code === sub.code) || c.name === sub.name);
+    const custom = !cs || sub.db_budget !== cs.budget || sub.db_total !== cs.semTotal;
+    if (RULE === "credit" || custom) return sub.db_budget;
+    return Math.floor(realTotal(cs) * 0.2);
+  }
+
+  // ---- data → summary ----
+  function summarize() {
+    const studs = DATA.students.filter((s) => SEC === "all" || s.section === SEC).map((s) => {
+      const subs = (s.subjects || []).map((x) => ({ ...x, limit: limitFor(x, s.section) })).map((x) => ({ ...x, left: x.limit - x.used }));
+      const used = subs.reduce((n, x) => n + x.used, 0);
+      const minLeft = subs.length ? Math.min(...subs.map((x) => x.left)) : Infinity;
+      return { ...s, subs, used, status: minLeft < 0 ? "over" : minLeft <= 1 ? "warn" : "ok" };
+    });
+    // "using the app" = logged something, set a name, or shares — filters out one-time visitors
+    const active = studs.filter((s) => s.used > 0 || s.named || s.shared);
+    return { studs, active };
+  }
+  const statTile = (cap, num, hint) => `<div class="stat"><div class="cap">${cap}</div><div class="num">${num}</div><div class="hint">${hint}</div></div>`;
+
+  function render() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll("#langSeg button").forEach((b) => b.classList.toggle("on", b.dataset.l === LANG));
+    document.querySelectorAll("#ruleSeg button").forEach((b) => b.classList.toggle("on", b.dataset.r === RULE));
+    if (!DATA) return;
+    const secs = [...new Set(DATA.students.map((s) => s.section))].sort();
+    $("secSel").innerHTML = `<option value="all">${t("allSections")}</option>` + secs.map((s) => `<option ${s === SEC ? "selected" : ""}>${esc(s)}</option>`).join("");
+    const { active } = summarize();
+    const logged = active.filter((s) => s.used > 0);
+    const missed = active.reduce((n, s) => n + s.used, 0);
+    const near = active.filter((s) => s.status === "warn").length, over = active.filter((s) => s.status === "over").length;
+    const small = active.length < 3;
+    $("stats").innerHTML =
+      statTile(t("sUsers"), active.length, t("sUsersHint", { n: logged.length })) +
+      statTile(t("sMissed"), missed, t("sMissedHint", { n: active.length ? (missed / active.length).toFixed(1) : 0 })) +
+      statTile(t("sNear"), small ? t("small") : near, t("sNearHint")) +
+      statTile(t("sOver"), small ? t("small") : over, t("sOverHint"));
+
+    // by section (always all sections, highlights the filtered one)
+    const allActive = (() => { const keep = SEC; SEC = "all"; const r = summarize().active; SEC = keep; return r; })();
+    const rows = secs.map((sec) => {
+      const g = allActive.filter((s) => s.section === sec), m = g.reduce((n, s) => n + s.used, 0), lt3 = g.length < 3;
+      return `<tr${sec === SEC ? ' style="background:var(--brand-soft)"' : ""}><td>${esc(sec)}</td><td class="n">${g.length}</td><td class="n">${m}</td>
+        <td class="n">${g.length ? (m / g.length).toFixed(1) : "—"}</td>
+        <td class="n">${lt3 ? t("small") : g.filter((s) => s.status === "warn").length}</td>
+        <td class="n">${lt3 ? t("small") : g.filter((s) => s.status === "over").length}</td></tr>`;
+    }).join("");
+    $("secTable").innerHTML = `<table><thead><tr><th>${t("thSec")}</th><th class="n">${t("thStu")}</th><th class="n">${t("thMissed")}</th><th class="n">${t("thAvg")}</th><th class="n">${t("thNear")}</th><th class="n">${t("thOver")}</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+    // by subject: total periods missed + distinct students
+    const bySub = new Map();
+    active.forEach((s) => s.subs.forEach((x) => {
+      if (!x.used) return;
+      const k = x.name, o = bySub.get(k) || { name: x.name, periods: 0, students: 0 };
+      o.periods += x.used; o.students += 1; bySub.set(k, o);
+    }));
+    const top = [...bySub.values()].sort((a, b) => b.periods - a.periods).slice(0, 10);
+    const maxP = Math.max(1, ...top.map((x) => x.periods));
+    $("subjBars").innerHTML = top.length ? top.map((x) => `
+      <div class="hbar" title="${esc(x.name)}: ${t("periodsN", { n: x.periods })} · ${t("studentsN", { n: x.students })}">
+        <span class="lbl">${esc(x.name)}</span><span class="trk"><i style="width:${(x.periods / maxP) * 100}%"></i></span>
+        <span class="val"><b>${x.periods}</b> · ${t("studentsN", { n: x.students })}</span></div>`).join("")
+      : `<div class="empty">${t("noData")}</div>`;
+
+    // by date (section filter applies via the per-student data only for named sections; byDate is school-wide)
+    const days = (DATA.byDate || []).filter((r) => r.d >= CAT.calendar.start);
+    const wd = [0, 0, 0, 0, 0];
+    days.forEach((r) => { const k = new Date(r.d + "T00:00:00").getDay(); if (k >= 1 && k <= 5) wd[k - 1] += r.periods; });
+    const colChart = (vals, labels, tips) => {
+      const mx = Math.max(1, ...vals);
+      return `<div class="cols">${vals.map((v, i) => `<div class="c" title="${esc(tips[i])}"><span>${v || ""}</span><i style="height:${Math.round((v / mx) * 112)}px"></i></div>`).join("")}</div>
+        <div class="xlab">${labels.map((l) => `<span>${esc(l)}</span>`).join("")}</div>`;
+    };
+    $("wdChart").innerHTML = days.length ? colChart(wd, [1, 2, 3, 4, 5].map((i) => T[LANG].wd[i]), wd.map((v, i) => `${T[LANG].wd[i + 1]}: ${t("periodsN", { n: v })}`)) : `<div class="empty">${t("noData")}</div>`;
+    // every past school day, zero-filled
+    const series = [];
+    if (CAT && CAT.calendar) {
+      const end = new Date(Math.min(new Date(DATA.today + "T00:00:00"), new Date(CAT.calendar.lastClass + "T00:00:00")));
+      for (let d = new Date(CAT.calendar.start + "T00:00:00"); d <= end; d = addDays(d, 1)) {
+        if (!open(d)) continue; const s = isoOf(d), r = days.find((x) => x.d === s);
+        series.push({ d: s, p: r ? r.periods : 0, k: r ? r.students : 0 });
+      }
+    }
+    const last = series.slice(-20);
+    $("dayChart").innerHTML = last.some((x) => x.p) ? colChart(last.map((x) => x.p), last.map((x, i) => (i % 2 === 0 || last.length <= 10) ? fmtD(x.d) : ""), last.map((x) => `${fmtD(x.d)}: ${t("periodsN", { n: x.p })} · ${t("studentsN", { n: x.k })}`))
+      : `<div class="empty">${t("noData")}</div>`;
+    if (SEC !== "all") $("dayChart").insertAdjacentHTML("beforeend", `<p class="lead" style="margin:8px 0 0">${t("allSections")}</p>`);
+    if (SEC !== "all") $("wdChart").insertAdjacentHTML("beforeend", `<p class="lead" style="margin:8px 0 0">${t("allSections")}</p>`);
+
+    // opted-in students
+    const shared = active.filter((s) => s.shared).sort((a, b) => ({ over: 0, warn: 1, ok: 2 }[a.status] - { over: 0, warn: 1, ok: 2 }[b.status]) || b.used - a.used);
+    $("sharedList").innerHTML = shared.length ? shared.map((s) => {
+      const av = AVATAR_RE.test(s.avatar || "") ? `<img class="av" src="${s.avatar}" alt="" />` : `<span class="av">${esc(Array.from(s.name || "?")[0])}</span>`;
+      const pill = s.status === "over" ? `<span class="pill over">⚠ ${t("over", { n: -Math.min(...s.subs.map((x) => x.left)) })}</span>`
+        : s.status === "warn" ? `<span class="pill warn">! ${t("left", { n: Math.min(...s.subs.map((x) => x.left)) })}</span>` : `<span class="pill ok">✓ ${t("ok")}</span>`;
+      const subs = [...s.subs].sort((a, b) => a.left - b.left).filter((x) => x.used > 0);
+      return `<div class="stu"><div class="stu-h">${av}<span class="who"><b>${esc(s.name)}</b><small>${esc(s.section)} · ${t("missedTotal", { n: s.used })}</small></span>${pill}</div>
+        ${subs.map((x) => { const c = x.left < 0 ? "over" : x.left <= 1 ? "warn" : ""; return `<div class="srow ${c}" title="${esc(x.name)}"><span class="nm">${esc(x.name)}</span>
+          <span class="trk"><i style="width:${x.limit ? Math.min(100, (x.used / x.limit) * 100) : 100}%"></i></span><span class="v">${x.used}/${x.limit}</span></div>`; }).join("")}
+        ${(s.dates || []).length ? `<div class="dates">${[...s.dates].sort().map((d) => `<span>${fmtD(d)}</span>`).join("")}</div>` : ""}</div>`;
+    }).join("") : `<div class="empty">${t("noShared")}</div>`;
+  }
+
+  async function load(code) {
+    $("err").textContent = "";
+    try {
+      if (!CAT) CAT = await (await fetch("catalog.json")).json();
+      const { data, error } = await sb.rpc("teacher_dashboard", { code, sem: CAT.semester });
+      if (error) throw error;
+      if (!data) { $("err").textContent = t("badCode"); localStorage.removeItem("tch_code"); showLogin(); return; }
+      DATA = data; localStorage.setItem("tch_code", code);
+      $("login").classList.add("hidden"); $("dash").classList.remove("hidden"); render();
+    } catch (e) { console.error(e); $("err").textContent = t("netErr"); showLogin(); }
+  }
+  function showLogin() { $("dash").classList.add("hidden"); $("login").classList.remove("hidden"); }
+
+  $("go").onclick = () => { const c = $("code").value.trim().toUpperCase(); if (c) load(c); };
+  $("code").onkeydown = (e) => { if (e.key === "Enter") $("go").click(); };
+  $("logout").onclick = () => { localStorage.removeItem("tch_code"); DATA = null; $("code").value = ""; showLogin(); render(); };
+  $("refresh").onclick = () => { const c = localStorage.getItem("tch_code"); if (c) load(c); };
+  $("secSel").onchange = (e) => { SEC = e.target.value; render(); };
+  document.querySelectorAll("#ruleSeg button").forEach((b) => b.onclick = () => { RULE = b.dataset.r; localStorage.setItem("tch_rule", RULE); render(); });
+  document.querySelectorAll("#langSeg button").forEach((b) => b.onclick = () => { LANG = b.dataset.l; localStorage.setItem("tch_lang", LANG); render(); });
+  render();
+  const saved = localStorage.getItem("tch_code");
+  if (saved) load(saved);
+  </script>
+</body>
+</html>

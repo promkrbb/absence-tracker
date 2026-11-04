@@ -152,6 +152,9 @@ const T = {
     ruleTitle: "Skip limit rule", ruleCal: "School calendar", ruleCredit: "Credit hours",
     ruleHint: "School calendar = 20% of the classes that really happen this term (holidays and exams removed) — stricter and safer. Credit hours = 20% of the official hours (0.5 credit = 20 periods).",
     otherCredit: "Credit-hour rule: {n} skips", otherCal: "Calendar rule: {n} skips",
+    shareTeacherTitle: "👩‍🏫 Share with teachers", shareOff: "Don't share", shareOn: "Share",
+    shareTeacherDesc: "Off unless you turn it on. When on, teachers using the class dashboard can see your name, class, and how many periods you've missed in each subject. Planned skips and notes are never shared. Everyone else only appears as anonymous class totals.",
+    shareOnToast: "Teachers can now see your absences", shareOffToast: "Stopped sharing with teachers",
     days: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
     daysShort: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
     months: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
@@ -245,6 +248,9 @@ const T = {
     ruleTitle: "วิธีคิดโควตาการขาด", ruleCal: "ตามปฏิทินโรงเรียน", ruleCredit: "ตามหน่วยกิต",
     ruleHint: "ตามปฏิทิน = 20% ของคาบที่เรียนจริงในเทอมนี้ (ตัดวันหยุดและวันสอบออก) — เข้มกว่าและปลอดภัยกว่า  ตามหน่วยกิต = 20% ของชั่วโมงตามหลักสูตร (0.5 หน่วยกิต = 20 คาบ)",
     otherCredit: "ถ้าคิดตามหน่วยกิต: ขาดได้ {n}", otherCal: "ถ้าคิดตามปฏิทิน: ขาดได้ {n}",
+    shareTeacherTitle: "👩‍🏫 แชร์ให้ครูดู", shareOff: "ไม่แชร์", shareOn: "แชร์",
+    shareTeacherDesc: "ปิดไว้จนกว่าคุณจะเปิดเอง ถ้าเปิด ครูที่ใช้แดชบอร์ดของห้องจะเห็นชื่อ ห้อง และจำนวนคาบที่คุณขาดในแต่ละวิชา (ไม่เห็นแผนการลาและหมายเหตุ) คนที่ไม่เปิดจะถูกนับรวมแบบไม่ระบุชื่อเท่านั้น",
+    shareOnToast: "ครูเห็นข้อมูลการขาดของคุณแล้ว", shareOffToast: "หยุดแชร์ให้ครูแล้ว",
     days: ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"],
     daysShort: ["อา","จ","อ","พ","พฤ","ศ","ส"],
     months: ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],
@@ -904,6 +910,7 @@ function renderSettingsInfo() {
   const cur = weekInfoFor(today()).letter;
   document.querySelectorAll("#thisWeekToggle button").forEach((b) => b.classList.toggle("active", b.dataset.week === cur));
   document.querySelectorAll("#ruleToggle button").forEach((b) => b.classList.toggle("active", b.dataset.rule === RULE()));
+  document.querySelectorAll("#shareToggle button").forEach((b) => b.classList.toggle("active", (b.dataset.share === "on") === !!(PROFILE && PROFILE.share_teacher)));
 }
 
 // ============================================================
@@ -1402,6 +1409,13 @@ function wireSettings() {
   document.querySelectorAll("#thisWeekToggle button").forEach((b) => b.onclick = () => setThisWeek(b.dataset.week));
   document.querySelectorAll("#calViewToggle button").forEach((b) => b.onclick = () => { CAL_VIEW = b.dataset.view; renderCalendar(); });
   document.querySelectorAll("#ruleToggle button").forEach((b) => b.onclick = () => setRule(b.dataset.rule));
+  document.querySelectorAll("#shareToggle button").forEach((b) => b.onclick = async () => {
+    if (!PROFILE) { toast(t("couldntSave")); return; }
+    const on = b.dataset.share === "on";
+    const { data, error } = await sb.from("profiles").update({ share_teacher: on }).eq("user_id", UID).select().single();
+    if (error) { toast(t("couldntSave")); return; }
+    PROFILE = data; renderSettingsInfo(); toast(t(on ? "shareOnToast" : "shareOffToast"));
+  });
   document.querySelectorAll("#langToggle button").forEach((b) => b.onclick = () => setLang(b.dataset.lang));
 }
 function applyStaticI18n() {
