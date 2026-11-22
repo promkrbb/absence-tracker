@@ -125,6 +125,7 @@ const T = {
     tabCalendar: "Calendar",
     statMissed: "Missed", statPlanned: "Planned", statSkipsLeft: "Skips left", statDaysLeft: "School days left",
     statPeriods: "periods", statDays: "days", statSkipsHint: "added up across subjects", statDaysHint: "until the last class",
+    statClassDaysHint: "class days until the last class ({c})", statAtSchoolHint: "{n} days at school until the last exam ({d})",
     overShort: "over", attendPct: "{p}%",
     summaryOver: "⚠️ {n} subject(s) over the 20% limit", summaryOk: "✓ Every subject is within the limit",
     riskOver: "⚠️ This would put you over the limit in: {s}",
@@ -221,6 +222,7 @@ const T = {
     tabCalendar: "ปฏิทิน",
     statMissed: "ขาดไปแล้ว", statPlanned: "วางแผนขาด", statSkipsLeft: "ขาดได้อีก", statDaysLeft: "วันเรียนที่เหลือ",
     statPeriods: "คาบ", statDays: "วัน", statSkipsHint: "รวมทุกวิชา", statDaysHint: "ถึงวันเรียนวันสุดท้าย",
+    statClassDaysHint: "วันที่มีเรียนถึงคาบสุดท้าย ({c})", statAtSchoolHint: "มาโรงเรียนอีก {n} วัน ถึงวันสอบวันสุดท้าย ({d})",
     overShort: "เกิน", attendPct: "{p}%",
     summaryOver: "⚠️ มี {n} วิชาที่เกินเส้น 20% แล้ว", summaryOk: "✓ ทุกวิชายังอยู่ในโควตา",
     riskOver: "⚠️ ถ้าบันทึกแบบนี้ จะเกินโควตาในวิชา: {s}",
@@ -613,6 +615,24 @@ function schoolDaysLeft() {
   return n;
 }
 
+// days actually at school from today to the last exam day: weekdays minus real days off.
+// Exam days (atSchool) count; schoolOff days don't, even though they stay class days for the 20% math.
+function daysAtSchoolLeft() {
+  const cal = CAT && CAT.calendar;
+  if (!cal || !cal.lastDay) return null;
+  const end = new Date(cal.lastDay + "T00:00:00");
+  const off = new Set([...(cal.noClass || []).filter((x) => !x.atSchool), ...(cal.schoolOff || [])].map((x) => x.date));
+  let n = 0;
+  for (let d = today(); d <= end; d = addDays(d, 1)) {
+    const wd = d.getDay(), dISO = iso(d);
+    if (wd >= 1 && wd <= 5 && dISO >= cal.start && !off.has(dISO)) n++;
+  }
+  return n;
+}
+function shortDate(isoStr) {
+  return new Date(isoStr + "T00:00:00").toLocaleDateString(LANG === "th" ? "th-TH" : "en-GB", { day: "numeric", month: "short" });
+}
+
 // Greedy pick of full days off: cheapest days first, never pushing a subject over.
 function bestDays(limit = 8) {
   if (!CAT || !CAT.calendar || !SUBJECTS.length) return [];
@@ -719,13 +739,16 @@ function renderOverview() {
   else {
     const missed = cards.reduce((n, c) => n + c.used, 0), planned = cards.reduce((n, c) => n + c.planned, 0);
     const free = cards.reduce((n, c) => n + Math.max(0, c.left), 0), overN = cards.filter((c) => c.left < 0).length;
-    const days = schoolDaysLeft();
+    const days = schoolDaysLeft(), atSchool = daysAtSchoolLeft();
+    const daysHint = atSchool == null ? t("statDaysHint")
+      : t("statClassDaysHint", { c: shortDate(CAT.calendar.lastClass) }) + " · " +
+        t("statAtSchoolHint", { n: atSchool, d: shortDate(CAT.calendar.lastDay) });
     const stat = (cap, num, hint, cls = "") => `<div class="stat ${cls}"><div class="cap">${cap}</div><div class="num">${num}</div><div class="hint">${hint}</div></div>`;
     stats.innerHTML = `<div class="stats">
       ${stat(t("statMissed"), missed, t("statPeriods"), "abs")}
       ${stat(t("statPlanned"), planned, t("statPeriods"), "plan")}
       ${stat(t("statSkipsLeft"), free, t("statSkipsHint"), "good")}
-      ${stat(t("statDaysLeft"), days == null ? "—" : days, t("statDaysHint"))}
+      ${stat(t("statDaysLeft"), days == null ? "—" : days, daysHint)}
     </div>
     <div class="risk ${overN ? "over" : "ok"}" style="margin-bottom:12px;">${overN ? t("summaryOver", { n: overN }) : t("summaryOk")}</div>`;
   }

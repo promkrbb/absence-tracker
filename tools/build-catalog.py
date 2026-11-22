@@ -18,17 +18,22 @@ WEEK_ANCHOR = {"week": 2, "letter": "B", "monday": "2026-10-26"}
 CALENDAR = {
     "start": "2026-10-26",
     "lastClass": "2027-02-05",      # M.6 final theory exams start Feb 8
+    "lastDay": "2027-02-10",        # last M.6 final theory exam (last day at school that counts)
     "noClass": [
         {"date": "2026-12-07", "en": "Father's Day (substitute)", "th": "วันหยุดชดเชยวันพ่อแห่งชาติ"},
         {"date": "2026-12-10", "en": "Constitution Day", "th": "วันรัฐธรรมนูญ"},
         {"date": "2026-12-16", "en": "Special holiday", "th": "วันหยุดราชการกรณีพิเศษ"},
-        {"date": "2026-12-21", "en": "Midterm exam", "th": "สอบกลางภาค"},
+        {"date": "2026-12-21", "en": "Midterm exam", "th": "สอบกลางภาค", "atSchool": True},
         {"date": "2026-12-22", "en": "Exam study day", "th": "หยุดอ่านหนังสือสอบ"},
-        {"date": "2026-12-23", "en": "Midterm exam", "th": "สอบกลางภาค"},
+        {"date": "2026-12-23", "en": "Midterm exam", "th": "สอบกลางภาค", "atSchool": True},
         {"date": "2026-12-24", "en": "Exam study day", "th": "หยุดอ่านหนังสือสอบ"},
-        {"date": "2026-12-25", "en": "Midterm exam", "th": "สอบกลางภาค"},
+        {"date": "2026-12-25", "en": "Midterm exam", "th": "สอบกลางภาค", "atSchool": True},
         {"date": "2026-12-31", "en": "New Year's Eve", "th": "วันสิ้นปีเก่า"},
         {"date": "2027-01-01", "en": "New Year's Day", "th": "วันขึ้นปีใหม่"},
+    ],
+    # Days Prom counts as "not at school" that still stay class days for the 20% math.
+    "schoolOff": [
+        {"date": "2027-01-06", "en": "Football match day (Satit Chula–Chitralada)", "th": "ฟุตบอลประเพณีสาธิตจุฬาฯ - จิตรลดา"},
     ],
 }
 DAYS = {"จันทร์": 1, "อังคาร": 2, "พุธ": 3, "พฤหัสบดี": 4, "ศุกร์": 5}

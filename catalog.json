@@ -9,6 +9,7 @@
   "calendar": {
     "start": "2026-10-26",
     "lastClass": "2027-02-05",
+    "lastDay": "2027-02-10",
     "noClass": [
       {
         "date": "2026-12-07",
@@ -28,7 +29,8 @@
       {
         "date": "2026-12-21",
         "en": "Midterm exam",
-        "th": "สอบกลางภาค"
+        "th": "สอบกลางภาค",
+        "atSchool": true
       },
       {
         "date": "2026-12-22",
@@ -38,7 +40,8 @@
       {
         "date": "2026-12-23",
         "en": "Midterm exam",
-        "th": "สอบกลางภาค"
+        "th": "สอบกลางภาค",
+        "atSchool": true
       },
       {
         "date": "2026-12-24",
@@ -48,7 +51,8 @@
       {
         "date": "2026-12-25",
         "en": "Midterm exam",
-        "th": "สอบกลางภาค"
+        "th": "สอบกลางภาค",
+        "atSchool": true
       },
       {
         "date": "2026-12-31",
@@ -59,6 +63,13 @@
         "date": "2027-01-01",
         "en": "New Year's Day",
         "th": "วันขึ้นปีใหม่"
+      }
+    ],
+    "schoolOff": [
+      {
+        "date": "2027-01-06",
+        "en": "Football match day (Satit Chula–Chitralada)",
+        "th": "ฟุตบอลประเพณีสาธิตจุฬาฯ - จิตรลดา"
       }
     ]
   },
