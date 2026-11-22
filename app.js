@@ -126,6 +126,7 @@ const T = {
     statMissed: "Missed", statPlanned: "Planned", statSkipsLeft: "Skips left", statDaysLeft: "School days left",
     statPeriods: "periods", statDays: "days", statSkipsHint: "added up across subjects", statDaysHint: "until the last class",
     statClassDaysHint: "class days until the last class ({c})", statAtSchoolHint: "{n} days at school until the last exam ({d})",
+    dualClass: "class days · to {c}", dualSchool: "at school · to {d}",
     overShort: "over", attendPct: "{p}%",
     summaryOver: "⚠️ {n} subject(s) over the 20% limit", summaryOk: "✓ Every subject is within the limit",
     riskOver: "⚠️ This would put you over the limit in: {s}",
@@ -223,6 +224,7 @@ const T = {
     statMissed: "ขาดไปแล้ว", statPlanned: "วางแผนขาด", statSkipsLeft: "ขาดได้อีก", statDaysLeft: "วันเรียนที่เหลือ",
     statPeriods: "คาบ", statDays: "วัน", statSkipsHint: "รวมทุกวิชา", statDaysHint: "ถึงวันเรียนวันสุดท้าย",
     statClassDaysHint: "วันที่มีเรียนถึงคาบสุดท้าย ({c})", statAtSchoolHint: "มาโรงเรียนอีก {n} วัน ถึงวันสอบวันสุดท้าย ({d})",
+    dualClass: "วันที่มีเรียน · ถึง {c}", dualSchool: "มาโรงเรียน · ถึง {d}",
     overShort: "เกิน", attendPct: "{p}%",
     summaryOver: "⚠️ มี {n} วิชาที่เกินเส้น 20% แล้ว", summaryOk: "✓ ทุกวิชายังอยู่ในโควตา",
     riskOver: "⚠️ ถ้าบันทึกแบบนี้ จะเกินโควตาในวิชา: {s}",
@@ -748,7 +750,7 @@ function renderOverview() {
       ${stat(t("statMissed"), missed, t("statPeriods"), "abs")}
       ${stat(t("statPlanned"), planned, t("statPeriods"), "plan")}
       ${stat(t("statSkipsLeft"), free, t("statSkipsHint"), "good")}
-      ${stat(t("statDaysLeft"), days == null ? "—" : days, daysHint)}
+      ${atSchool == null || days == null ? stat(t("statDaysLeft"), days == null ? "—" : days, daysHint) : `<div class="stat days-dual"><div class="cap">${t("statDaysLeft")}</div><div class="dual"><div><div class="num">${days}</div><div class="hint">${t("dualClass", { c: shortDate(CAT.calendar.lastClass) })}</div></div><div class="school"><div class="num">${atSchool}</div><div class="hint">${t("dualSchool", { d: shortDate(CAT.calendar.lastDay) })}</div></div></div></div>`}
     </div>
     <div class="risk ${overN ? "over" : "ok"}" style="margin-bottom:12px;">${overN ? t("summaryOver", { n: overN }) : t("summaryOk")}</div>`;
   }
