@@ -57,6 +57,12 @@ def read_rows(xlsx, sheet="xl/worksheets/sheet33.xml"):
         yield d
 
 
+# Codes the school lists separately but students count as ONE subject (one skip limit).
+# ฟิสิกส์1 (B-week Monday) and ฟิสิกส์2 (A-week Monday) are the same physics class.
+SAME_SUBJECT = {"ว30108": "ว30107"}
+SAME_NAME = {"ว30107": "วิทยาศาสตร์กายภาพ (ฟิสิกส์)"}
+
+
 def periods(g):
     g = str(g).strip()
     if "-" in g:
@@ -80,7 +86,8 @@ def main(xlsx):
             continue
         # "ท 33102" == "ท33102"; "ย33203(1)"/"(2)" are one subject split between teachers
         code = re.sub(r"\(\d+\)$", "", re.sub(r"\s+", "", r.get("C", "")))
-        names.setdefault((sec, code), re.sub(r"\s*\(\d+\)$", "", r.get("D", "").strip()))
+        code = SAME_SUBJECT.get(code, code)
+        names.setdefault((sec, code), SAME_NAME.get(code) or re.sub(r"\s*\(\d+\)$", "", r.get("D", "").strip()))
         for p in periods(r.get("G", "")):
             slots[sec][code].add((week, day, p))
 

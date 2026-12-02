@@ -626,6 +626,37 @@
           "color": "#16a34a"
         },
         {
+          "code": "ว30107",
+          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์)",
+          "per2wk": 4,
+          "credits": 1.0,
+          "semTotal": 40,
+          "budget": 8,
+          "slots": [
+            {
+              "week": "A",
+              "day": 1,
+              "period": 5
+            },
+            {
+              "week": "A",
+              "day": 1,
+              "period": 6
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 7
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 8
+            }
+          ],
+          "color": "#d97706"
+        },
+        {
           "code": "ส33103",
           "name": "บูรณาการสังคมศึกษา 6",
           "per2wk": 4,
@@ -654,7 +685,7 @@
               "period": 4
             }
           ],
-          "color": "#d97706"
+          "color": "#e11d48"
         },
         {
           "code": "ส33104",
@@ -685,7 +716,7 @@
               "period": 4
             }
           ],
-          "color": "#e11d48"
+          "color": "#9333ea"
         },
         {
           "code": "สร03",
@@ -716,7 +747,7 @@
               "period": 2
             }
           ],
-          "color": "#9333ea"
+          "color": "#0ea5e9"
         },
         {
           "code": "อ33102",
@@ -747,7 +778,7 @@
               "period": 4
             }
           ],
-          "color": "#0ea5e9"
+          "color": "#c026d3"
         },
         {
           "code": "อ33203",
@@ -778,7 +809,7 @@
               "period": 2
             }
           ],
-          "color": "#c026d3"
+          "color": "#4f46e5"
         },
         {
           "code": "อ33204",
@@ -809,7 +840,7 @@
               "period": 2
             }
           ],
-          "color": "#4f46e5"
+          "color": "#0891b2"
         },
         {
           "code": "ก601",
@@ -830,7 +861,7 @@
               "period": 8
             }
           ],
-          "color": "#0891b2"
+          "color": "#16a34a"
         },
         {
           "code": "พ33102",
@@ -851,49 +882,7 @@
               "period": 5
             }
           ],
-          "color": "#16a34a"
-        },
-        {
-          "code": "ว30107",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์1)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "B",
-              "day": 1,
-              "period": 7
-            },
-            {
-              "week": "B",
-              "day": 1,
-              "period": 8
-            }
-          ],
           "color": "#d97706"
-        },
-        {
-          "code": "ว30108",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์2)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "A",
-              "day": 1,
-              "period": 5
-            },
-            {
-              "week": "A",
-              "day": 1,
-              "period": 6
-            }
-          ],
-          "color": "#e11d48"
         },
         {
           "code": "ศ33102",
@@ -914,7 +903,7 @@
               "period": 2
             }
           ],
-          "color": "#9333ea"
+          "color": "#e11d48"
         },
         {
           "code": "ส30212",
@@ -935,7 +924,7 @@
               "period": 4
             }
           ],
-          "color": "#0ea5e9"
+          "color": "#9333ea"
         }
       ]
     },
@@ -1117,6 +1106,37 @@
           "color": "#e11d48"
         },
         {
+          "code": "ว30107",
+          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์)",
+          "per2wk": 4,
+          "credits": 1.0,
+          "semTotal": 40,
+          "budget": 8,
+          "slots": [
+            {
+              "week": "A",
+              "day": 1,
+              "period": 5
+            },
+            {
+              "week": "A",
+              "day": 1,
+              "period": 6
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 7
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 8
+            }
+          ],
+          "color": "#9333ea"
+        },
+        {
           "code": "ส33103",
           "name": "บูรณาการสังคมศึกษา 6",
           "per2wk": 4,
@@ -1145,7 +1165,7 @@
               "period": 4
             }
           ],
-          "color": "#9333ea"
+          "color": "#0ea5e9"
         },
         {
           "code": "ส33104",
@@ -1176,7 +1196,7 @@
               "period": 4
             }
           ],
-          "color": "#0ea5e9"
+          "color": "#c026d3"
         },
         {
           "code": "สร03",
@@ -1207,7 +1227,7 @@
               "period": 2
             }
           ],
-          "color": "#c026d3"
+          "color": "#4f46e5"
         },
         {
           "code": "อ33102",
@@ -1238,7 +1258,7 @@
               "period": 4
             }
           ],
-          "color": "#4f46e5"
+          "color": "#0891b2"
         },
         {
           "code": "อ33203",
@@ -1269,7 +1289,7 @@
               "period": 2
             }
           ],
-          "color": "#0891b2"
+          "color": "#16a34a"
         },
         {
           "code": "อ33204",
@@ -1300,7 +1320,7 @@
               "period": 2
             }
           ],
-          "color": "#16a34a"
+          "color": "#d97706"
         },
         {
           "code": "ก601",
@@ -1321,7 +1341,7 @@
               "period": 8
             }
           ],
-          "color": "#d97706"
+          "color": "#e11d48"
         },
         {
           "code": "พ33102",
@@ -1342,49 +1362,7 @@
               "period": 5
             }
           ],
-          "color": "#e11d48"
-        },
-        {
-          "code": "ว30107",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์1)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "B",
-              "day": 1,
-              "period": 7
-            },
-            {
-              "week": "B",
-              "day": 1,
-              "period": 8
-            }
-          ],
           "color": "#9333ea"
-        },
-        {
-          "code": "ว30108",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์2)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "A",
-              "day": 1,
-              "period": 5
-            },
-            {
-              "week": "A",
-              "day": 1,
-              "period": 6
-            }
-          ],
-          "color": "#0ea5e9"
         },
         {
           "code": "ศ33102",
@@ -1405,7 +1383,7 @@
               "period": 2
             }
           ],
-          "color": "#c026d3"
+          "color": "#0ea5e9"
         },
         {
           "code": "ส30212",
@@ -1426,7 +1404,7 @@
               "period": 4
             }
           ],
-          "color": "#4f46e5"
+          "color": "#c026d3"
         }
       ]
     },
@@ -1608,6 +1586,37 @@
           "color": "#e11d48"
         },
         {
+          "code": "ว30107",
+          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์)",
+          "per2wk": 4,
+          "credits": 1.0,
+          "semTotal": 40,
+          "budget": 8,
+          "slots": [
+            {
+              "week": "A",
+              "day": 1,
+              "period": 5
+            },
+            {
+              "week": "A",
+              "day": 1,
+              "period": 6
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 7
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 8
+            }
+          ],
+          "color": "#9333ea"
+        },
+        {
           "code": "ส33103",
           "name": "บูรณาการสังคมศึกษา 6",
           "per2wk": 4,
@@ -1636,7 +1645,7 @@
               "period": 4
             }
           ],
-          "color": "#9333ea"
+          "color": "#0ea5e9"
         },
         {
           "code": "ส33104",
@@ -1667,7 +1676,7 @@
               "period": 4
             }
           ],
-          "color": "#0ea5e9"
+          "color": "#c026d3"
         },
         {
           "code": "สร03",
@@ -1698,7 +1707,7 @@
               "period": 2
             }
           ],
-          "color": "#c026d3"
+          "color": "#4f46e5"
         },
         {
           "code": "อ33102",
@@ -1729,7 +1738,7 @@
               "period": 4
             }
           ],
-          "color": "#4f46e5"
+          "color": "#0891b2"
         },
         {
           "code": "อ33203",
@@ -1760,7 +1769,7 @@
               "period": 2
             }
           ],
-          "color": "#0891b2"
+          "color": "#16a34a"
         },
         {
           "code": "อ33204",
@@ -1791,7 +1800,7 @@
               "period": 2
             }
           ],
-          "color": "#16a34a"
+          "color": "#d97706"
         },
         {
           "code": "ก601",
@@ -1812,7 +1821,7 @@
               "period": 8
             }
           ],
-          "color": "#d97706"
+          "color": "#e11d48"
         },
         {
           "code": "พ33102",
@@ -1833,49 +1842,7 @@
               "period": 5
             }
           ],
-          "color": "#e11d48"
-        },
-        {
-          "code": "ว30107",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์1)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "B",
-              "day": 1,
-              "period": 7
-            },
-            {
-              "week": "B",
-              "day": 1,
-              "period": 8
-            }
-          ],
           "color": "#9333ea"
-        },
-        {
-          "code": "ว30108",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์2)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "A",
-              "day": 1,
-              "period": 5
-            },
-            {
-              "week": "A",
-              "day": 1,
-              "period": 6
-            }
-          ],
-          "color": "#0ea5e9"
         },
         {
           "code": "ศ33102",
@@ -1896,7 +1863,7 @@
               "period": 2
             }
           ],
-          "color": "#c026d3"
+          "color": "#0ea5e9"
         },
         {
           "code": "ส30212",
@@ -1917,7 +1884,7 @@
               "period": 4
             }
           ],
-          "color": "#4f46e5"
+          "color": "#c026d3"
         }
       ]
     },
@@ -2099,6 +2066,37 @@
           "color": "#e11d48"
         },
         {
+          "code": "ว30107",
+          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์)",
+          "per2wk": 4,
+          "credits": 1.0,
+          "semTotal": 40,
+          "budget": 8,
+          "slots": [
+            {
+              "week": "A",
+              "day": 1,
+              "period": 7
+            },
+            {
+              "week": "A",
+              "day": 1,
+              "period": 8
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 5
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 6
+            }
+          ],
+          "color": "#9333ea"
+        },
+        {
           "code": "ส33103",
           "name": "บูรณาการสังคมศึกษา 6",
           "per2wk": 4,
@@ -2127,7 +2125,7 @@
               "period": 4
             }
           ],
-          "color": "#9333ea"
+          "color": "#0ea5e9"
         },
         {
           "code": "ส33104",
@@ -2158,7 +2156,7 @@
               "period": 4
             }
           ],
-          "color": "#0ea5e9"
+          "color": "#c026d3"
         },
         {
           "code": "สร03",
@@ -2189,7 +2187,7 @@
               "period": 2
             }
           ],
-          "color": "#c026d3"
+          "color": "#4f46e5"
         },
         {
           "code": "อ33102",
@@ -2220,7 +2218,7 @@
               "period": 4
             }
           ],
-          "color": "#4f46e5"
+          "color": "#0891b2"
         },
         {
           "code": "อ33203",
@@ -2251,7 +2249,7 @@
               "period": 2
             }
           ],
-          "color": "#0891b2"
+          "color": "#16a34a"
         },
         {
           "code": "อ33204",
@@ -2282,7 +2280,7 @@
               "period": 4
             }
           ],
-          "color": "#16a34a"
+          "color": "#d97706"
         },
         {
           "code": "ก601",
@@ -2303,7 +2301,7 @@
               "period": 8
             }
           ],
-          "color": "#d97706"
+          "color": "#e11d48"
         },
         {
           "code": "พ33102",
@@ -2324,49 +2322,7 @@
               "period": 8
             }
           ],
-          "color": "#e11d48"
-        },
-        {
-          "code": "ว30107",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์1)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "B",
-              "day": 1,
-              "period": 5
-            },
-            {
-              "week": "B",
-              "day": 1,
-              "period": 6
-            }
-          ],
           "color": "#9333ea"
-        },
-        {
-          "code": "ว30108",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์2)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "A",
-              "day": 1,
-              "period": 7
-            },
-            {
-              "week": "A",
-              "day": 1,
-              "period": 8
-            }
-          ],
-          "color": "#0ea5e9"
         },
         {
           "code": "ศ33102",
@@ -2387,7 +2343,7 @@
               "period": 4
             }
           ],
-          "color": "#c026d3"
+          "color": "#0ea5e9"
         },
         {
           "code": "ส30212",
@@ -2408,7 +2364,7 @@
               "period": 5
             }
           ],
-          "color": "#4f46e5"
+          "color": "#c026d3"
         }
       ]
     },
@@ -2590,6 +2546,37 @@
           "color": "#e11d48"
         },
         {
+          "code": "ว30107",
+          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์)",
+          "per2wk": 4,
+          "credits": 1.0,
+          "semTotal": 40,
+          "budget": 8,
+          "slots": [
+            {
+              "week": "A",
+              "day": 1,
+              "period": 7
+            },
+            {
+              "week": "A",
+              "day": 1,
+              "period": 8
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 5
+            },
+            {
+              "week": "B",
+              "day": 1,
+              "period": 6
+            }
+          ],
+          "color": "#9333ea"
+        },
+        {
           "code": "ส33103",
           "name": "บูรณาการสังคมศึกษา 6",
           "per2wk": 4,
@@ -2618,7 +2605,7 @@
               "period": 4
             }
           ],
-          "color": "#9333ea"
+          "color": "#0ea5e9"
         },
         {
           "code": "ส33104",
@@ -2649,7 +2636,7 @@
               "period": 4
             }
           ],
-          "color": "#0ea5e9"
+          "color": "#c026d3"
         },
         {
           "code": "สร03",
@@ -2680,7 +2667,7 @@
               "period": 2
             }
           ],
-          "color": "#c026d3"
+          "color": "#4f46e5"
         },
         {
           "code": "อ33102",
@@ -2711,7 +2698,7 @@
               "period": 4
             }
           ],
-          "color": "#4f46e5"
+          "color": "#0891b2"
         },
         {
           "code": "อ33203",
@@ -2742,7 +2729,7 @@
               "period": 2
             }
           ],
-          "color": "#0891b2"
+          "color": "#16a34a"
         },
         {
           "code": "อ33204",
@@ -2773,7 +2760,7 @@
               "period": 4
             }
           ],
-          "color": "#16a34a"
+          "color": "#d97706"
         },
         {
           "code": "ก601",
@@ -2794,7 +2781,7 @@
               "period": 8
             }
           ],
-          "color": "#d97706"
+          "color": "#e11d48"
         },
         {
           "code": "พ33102",
@@ -2815,49 +2802,7 @@
               "period": 8
             }
           ],
-          "color": "#e11d48"
-        },
-        {
-          "code": "ว30107",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์1)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "B",
-              "day": 1,
-              "period": 5
-            },
-            {
-              "week": "B",
-              "day": 1,
-              "period": 6
-            }
-          ],
           "color": "#9333ea"
-        },
-        {
-          "code": "ว30108",
-          "name": "วิทยาศาสตร์กายภาพ (ฟิสิกส์2)",
-          "per2wk": 2,
-          "credits": 0.5,
-          "semTotal": 20,
-          "budget": 4,
-          "slots": [
-            {
-              "week": "A",
-              "day": 1,
-              "period": 7
-            },
-            {
-              "week": "A",
-              "day": 1,
-              "period": 8
-            }
-          ],
-          "color": "#0ea5e9"
         },
         {
           "code": "ศ33102",
@@ -2878,7 +2823,7 @@
               "period": 4
             }
           ],
-          "color": "#c026d3"
+          "color": "#0ea5e9"
         },
         {
           "code": "ส30212",
@@ -2899,7 +2844,7 @@
               "period": 5
             }
           ],
-          "color": "#4f46e5"
+          "color": "#c026d3"
         }
       ]
     }

@@ -1,5 +1,5 @@
 /* PromptLa service worker — offline app shell */
-const CACHE = "attendance-v10";
+const CACHE = "attendance-v11";
 const SHELL = [
   "./",
   "./index.html",
